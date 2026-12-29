@@ -1,0 +1,6 @@
+{
+  "name": "The Curious Developer",
+  "description": "An editable vintage newspaper-collage personal portfolio with a private owner-only admin dashboard backed by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

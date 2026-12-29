@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global editable configuration for the portfolio website stored at /settings/site.",
+      "type": "object",
+      "properties": {
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "websiteTitle": { "type": "string", "maxLength": 120 },
+        "masthead": { "type": "string", "maxLength": 120 },
+        "editionLabel": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "introHeadline": { "type": "string", "maxLength": 200 },
+        "introBody": { "type": "string", "maxLength": 4000 },
+        "heroAnnotation": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "faviconUrl": { "type": "string", "maxLength": 1000 },
+        "colors": { "type": "object", "description": "Hex color palette overrides" },
+        "fonts": { "type": "object", "description": "Typography family overrides" },
+        "backgroundStyle": { "type": "string", "enum": ["newsprint", "grain", "halftone", "clean"] },
+        "layoutDensity": { "type": "string", "enum": ["broadsheet", "editorial", "compact"] },
+        "showCustomCursor": { "type": "boolean" },
+        "showPaperTexture": { "type": "boolean" },
+        "footerText": { "type": "string", "maxLength": 300 },
+        "footerNote": { "type": "string", "maxLength": 300 },
+        "navLabels": { "type": "object", "description": "Editable navigation labels" },
+        "socialLinks": { "type": "array", "description": "Bounded list (max 10) of social link objects" },
+        "contact": { "type": "object", "description": "Editable contact information" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["websiteTitle", "masthead", "ownerId", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portfolio owner UID record. Managed directly in Firebase Console or by an existing owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "PortfolioSection": {
+      "title": "PortfolioSection",
+      "description": "Built-in or custom editorial section rendered on the public homepage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "kind": { "type": "string", "enum": ["builtin", "custom"] },
+        "layout": { "type": "string", "enum": ["broadsheet", "split", "columns", "editorial", "archive", "collage"] },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "imageCaption": { "type": "string", "maxLength": 240 },
+        "annotation": { "type": "string", "maxLength": 160 },
+        "blocks": { "type": "array", "description": "Bounded list (max 30) of custom content blocks" },
+        "visible": { "type": "boolean" },
+        "showWhenEmpty": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "kind", "layout", "visible", "showWhenEmpty", "status", "order", "ownerId", "createdAt", "updatedAt"]
+    },
+    "ProjectArticle": {
+      "title": "ProjectArticle",
+      "description": "Portfolio project with its own article-style page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "shortDescription": { "type": "string", "maxLength": 500 },
+        "fullArticle": { "type": "string", "maxLength": 25000 },
+        "coverImageUrl": { "type": "string", "maxLength": 1000 },
+        "galleryUrls": { "type": "array", "description": "Bounded list (max 12) of image URLs" },
+        "technologies": { "type": "array", "description": "Bounded list (max 20) of technology names" },
+        "category": { "type": "string", "maxLength": 80 },
+        "year": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "maxLength": 100 },
+        "annotation": { "type": "string", "maxLength": 160 },
+        "githubUrl": { "type": "string", "maxLength": 1000 },
+        "liveDemoUrl": { "type": "string", "maxLength": 1000 },
+        "extraLinks": { "type": "array", "description": "Bounded list (max 8) of link objects" },
+        "featured": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "shortDescription", "hidden", "status", "order", "ownerId", "createdAt", "updatedAt"]
+    },
+    "PortfolioEntry": {
+      "title": "PortfolioEntry",
+      "description": "Structured entry for Skills, Education, Certifications, Achievements, Experience, or Interests.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sectionType": { "type": "string", "enum": ["skills", "education", "certifications", "achievements", "experience", "interests"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "period": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "url": { "type": "string", "maxLength": 1000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "tags": { "type": "array", "description": "Bounded list (max 10) of short labels" },
+        "level": { "type": "string", "maxLength": 60 },
+        "visible": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sectionType", "title", "visible", "status", "order", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration document (/settings/site)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Owner authorization allowlist."
+    },
+    "/sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/PortfolioSection" },
+      "description": "Built-in and custom portfolio sections."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectArticle" },
+      "description": "Project articles and showcase metadata."
+    },
+    "/entries/{entryId}": {
+      "schema": { "$ref": "#/entities/PortfolioEntry" },
+      "description": "Entries for Skills, Education, Certifications, Achievements, Experience, and Interests."
+    }
+  }
+}

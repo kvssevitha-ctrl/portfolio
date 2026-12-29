@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #F1E7D2;
+  --color-ink: #24221D;
+  --color-aged: #B9A98D;
+  --color-mustard: #C7A642;
+  --color-rust: #8B3E32;
+  --color-surface: #E9DEC7;
+  --color-surface-soft: rgba(185, 169, 141, 0.22);
+  --color-ink-muted: rgba(36, 34, 29, 0.68);
+  --color-rule: rgba(36, 34, 29, 0.28);
+
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-body: "Libre Baskerville", Georgia, serif;
+  --font-label: "Courier Prime", "Courier New", monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-mustard);
+    color: var(--color-ink);
+  }
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Vintage paper surface variants */
+.paper-canvas-newsprint {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(rgba(36, 34, 29, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(185, 169, 141, 0.14) 0%, transparent 18%, transparent 82%, rgba(185, 169, 141, 0.18) 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.paper-canvas-grain {
+  background-color: var(--color-cream);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(36, 34, 29, 0.018) 0px, rgba(36, 34, 29, 0.018) 1px, transparent 1px, transparent 4px);
+}
+
+.paper-canvas-halftone {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(rgba(36, 34, 29, 0.085) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.paper-canvas-clean {
+  background-color: var(--color-cream);
+}
+
+.paper-texture-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.halftone-band {
+  background-image: radial-gradient(var(--color-ink) 0.9px, transparent 0.9px);
+  background-size: 6px 6px;
+}
+
+/* Classic newspaper double hairline rules */
+.rule-double {
+  border-top: 3px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  height: 7px;
+}
+
+.rule-double-thin {
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  height: 4px;
+}
+
+/* Editorial drop cap */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 3.75rem;
+  line-height: 0.8;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.2rem;
+  color: var(--color-rust);
+}
+
+/* Layered paper card depth (single elevation level, crisp ink border) */
+.paper-sheet {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-ink);
+  box-shadow: 5px 5px 0 rgba(36, 34, 29, 0.14);
+}
+
+.paper-sheet-muted {
+  background-color: color-mix(in srgb, var(--color-aged) 22%, var(--color-cream));
+  border: 1px solid var(--color-rule);
+}
+
+/* Subtle 3D tilt hover for project cards */
+.project-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.project-card-3d:hover {
+  box-shadow: 10px 10px 0 rgba(36, 34, 29, 0.16);
+}
+
+/* Smooth newsprint marquee */
+@keyframes newsprint-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: newsprint-marquee 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Headline & editorial balance */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle vintage blend for engraving cutouts on cream paper */
+.ink-cutout {
+  mix-blend-mode: multiply;
+}
+
+/* Custom ink-dot cursor (desktop fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea {
+    cursor: none !important;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .project-card-3d,
+  .project-card-3d:hover {
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-aged);
+  border: 1px solid var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink);
+}
